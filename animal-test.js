@@ -4,27 +4,6 @@ let model, webcam, labelContainer, maxPredictions;
 const startBtn = document.getElementById('start-btn');
 const loadingOverlay = document.getElementById('loading-overlay');
 const resultContainer = document.getElementById('result-container');
-const themeToggle = document.getElementById('theme-toggle');
-const body = document.body;
-
-// 테마 관리
-const currentTheme = localStorage.getItem('theme');
-if (currentTheme === 'dark') {
-    body.classList.add('dark-mode');
-    themeToggle.textContent = '화이트 모드';
-}
-
-themeToggle.addEventListener('click', () => {
-    body.classList.toggle('dark-mode');
-    let theme = 'light';
-    if (body.classList.contains('dark-mode')) {
-        theme = 'dark';
-        themeToggle.textContent = '화이트 모드';
-    } else {
-        themeToggle.textContent = '다크 모드';
-    }
-    localStorage.setItem('theme', theme);
-});
 
 async function init() {
     startBtn.style.display = 'none';
@@ -95,11 +74,18 @@ async function predict() {
         wrapper.querySelector('.bar').style.width = (prob * 100) + "%";
         wrapper.querySelector('.percentage').textContent = Math.round(prob * 100) + "%";
         
-        // 특정 동물상 강조 컬러 (예시)
+        // 특정 동물상 강조 컬러
+        const bar = wrapper.querySelector('.bar');
         if (classTitle.includes("강아지")) {
-            wrapper.querySelector('.bar').style.backgroundColor = "#ffc107";
+            bar.style.backgroundColor = "#ffc107";
         } else if (classTitle.includes("고양이")) {
-            wrapper.querySelector('.bar').style.backgroundColor = "#9c27b0";
+            bar.style.backgroundColor = "#9c27b0";
+        } else if (classTitle.includes("토끼")) {
+            bar.style.backgroundColor = "#ff80ab";
+        } else if (classTitle.includes("곰")) {
+            bar.style.backgroundColor = "#795548";
+        } else if (classTitle.includes("공룡")) {
+            bar.style.backgroundColor = "#4caf50";
         }
     }
 }

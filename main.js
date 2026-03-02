@@ -1,26 +1,5 @@
 const generateBtn = document.getElementById('generate-btn');
 const allSetsContainer = document.getElementById('all-sets-container');
-const themeToggle = document.getElementById('theme-toggle');
-const body = document.body;
-
-// 테마 관리
-const currentTheme = localStorage.getItem('theme');
-if (currentTheme === 'dark') {
-    body.classList.add('dark-mode');
-    themeToggle.textContent = '화이트 모드';
-}
-
-themeToggle.addEventListener('click', () => {
-    body.classList.toggle('dark-mode');
-    let theme = 'light';
-    if (body.classList.contains('dark-mode')) {
-        theme = 'dark';
-        themeToggle.textContent = '화이트 모드';
-    } else {
-        themeToggle.textContent = '다크 모드';
-    }
-    localStorage.setItem('theme', theme);
-});
 
 // 추천 메뉴 데이터베이스
 const menuData = {
