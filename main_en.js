@@ -85,12 +85,12 @@ function createMenuElement(menuInfo, index) {
     return setDiv;
 }
 
-function generate10Menus() {
+function generate3Menus() {
     allSetsContainer.innerHTML = '';
     const selectedMenus = [];
     
-    // Select 10 menus without duplicates
-    while (selectedMenus.length < 10) {
+    // Select 3 menus without duplicates
+    while (selectedMenus.length < 3) {
         const menu = getRandomMenu();
         if (!selectedMenus.some(m => m.menuName === menu.menuName)) {
             selectedMenus.push(menu);
@@ -109,12 +109,12 @@ generateBtn.addEventListener('click', () => {
     
     // Short delay for visual effect
     setTimeout(() => {
-        generate10Menus();
-        generateBtn.textContent = 'Generate 10 AI Recommended Menus';
+        generate3Menus();
+        generateBtn.textContent = 'Generate 3 AI Recommended Menus';
         generateBtn.disabled = false;
         allSetsContainer.scrollTop = 0;
     }, 600);
 });
 
 // Initial generation
-document.addEventListener('DOMContentLoaded', generate10Menus);
+document.addEventListener('DOMContentLoaded', generate3Menus);

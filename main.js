@@ -85,12 +85,12 @@ function createMenuElement(menuInfo, index) {
     return setDiv;
 }
 
-function generate10Menus() {
+function generate3Menus() {
     allSetsContainer.innerHTML = '';
     const selectedMenus = [];
     
-    // 중복 제거하며 10개 선택
-    while (selectedMenus.length < 10) {
+    // 중복 제거하며 3개 선택
+    while (selectedMenus.length < 3) {
         const menu = getRandomMenu();
         if (!selectedMenus.some(m => m.menuName === menu.menuName)) {
             selectedMenus.push(menu);
@@ -109,13 +109,13 @@ generateBtn.addEventListener('click', () => {
     
     // 시각적 효과를 위해 짧은 지연 시간 후 생성
     setTimeout(() => {
-        generate10Menus();
-        generateBtn.textContent = 'AI 추천 메뉴 10개 생성';
+        generate3Menus();
+        generateBtn.textContent = 'AI 추천 메뉴 3개 생성';
         generateBtn.disabled = false;
         // 스크롤을 맨 위로 이동
         allSetsContainer.scrollTop = 0;
     }, 600);
 });
 
-// 초기 실행 시 10개 메뉴 즉시 표시
-document.addEventListener('DOMContentLoaded', generate10Menus);
+// 초기 실행 시 3개 메뉴 즉시 표시
+document.addEventListener('DOMContentLoaded', generate3Menus);
