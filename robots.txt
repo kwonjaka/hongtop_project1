@@ -1,4 +1,14 @@
+# 모든 검색엔진 로봇의 접근을 허용합니다.
 User-agent: *
 Allow: /
 
+# 구글 검색 로봇 설정
+User-agent: Googlebot
+Allow: /
+
+# 네이버 검색 로봇 설정 (Yeti)
+User-agent: Yeti
+Allow: /
+
+# 사이트맵 위치를 알려주어 크롤링 속도를 높입니다.
 Sitemap: https://kwonjaka.github.io/hongtop-project1/sitemap.xml
